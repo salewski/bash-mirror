@@ -44,9 +44,9 @@
 \entry{unalias}{74}{\code {unalias}}
 \entry{set}{74}{\code {set}}
 \entry{shopt}{78}{\code {shopt}}
-\entry{dirs}{112}{\code {dirs}}
+\entry{dirs}{113}{\code {dirs}}
 \entry{popd}{113}{\code {popd}}
-\entry{pushd}{113}{\code {pushd}}
+\entry{pushd}{114}{\code {pushd}}
 \entry{bg}{127}{\code {bg}}
 \entry{fg}{128}{\code {fg}}
 \entry{jobs}{128}{\code {jobs}}

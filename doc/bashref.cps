@@ -7,8 +7,8 @@
 \entry{arrays}{110}
 \initial {B}
 \entry{background}{126}
-\entry{Bash configuration}{176}
-\entry{Bash installation}{176}
+\entry{Bash configuration}{177}
+\entry{Bash installation}{177}
 \entry{binary arithmetic operators}{108}
 \entry{bitwise arithmetic operators}{108}
 \entry{Bourne shell}{5}
@@ -35,7 +35,7 @@
 \entry{Compatibility Mode}{122}
 \entry{completion builtins}{162}
 \entry{conditional arithmetic operator}{108}
-\entry{configuration}{176}
+\entry{configuration}{177}
 \entry{control operator}{3}
 \entry{coprocess}{18}
 \initial {D}
@@ -45,7 +45,7 @@
 \entry{editing command lines}{132}
 \entry{environment}{48}
 \entry{evaluation, arithmetic}{108}
-\entry{event designators}{173}
+\entry{event designators}{174}
 \entry{execution environment}{47}
 \entry{exit status}{3, 48}
 \entry{expansion}{25}
@@ -65,14 +65,14 @@
 \entry{functions, shell}{19}
 \initial {H}
 \entry{history builtins}{170}
-\entry{history events}{173}
+\entry{history events}{174}
 \entry{history expansion}{172}
 \entry{history list}{169}
 \entry{History, how to use}{168}
 \initial {I}
 \entry{identifier}{3}
 \entry{initialization file, readline}{134}
-\entry{installation}{176}
+\entry{installation}{177}
 \entry{interaction, readline}{131}
 \entry{interactive shell}{102, 104}
 \entry{internationalization}{7}
@@ -109,7 +109,7 @@
 \entry{process group}{3}
 \entry{process group ID}{3}
 \entry{process substitution}{38}
-\entry{programmable completion}{159}
+\entry{programmable completion}{160}
 \entry{prompting}{114}
 \initial {Q}
 \entry{quoting}{6}
@@ -119,7 +119,7 @@
 \entry{redirection}{41}
 \entry{reserved word}{4}
 \entry{reserved words}{9}
-\entry{restricted shell}{115}
+\entry{restricted shell}{116}
 \entry{return status}{4}
 \initial {S}
 \entry{shell arithmetic}{108}

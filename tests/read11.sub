@@ -1,0 +1,76 @@
+#   This program is free software: you can redistribute it and/or modify
+#   it under the terms of the GNU General Public License as published by
+#   the Free Software Foundation, either version 3 of the License, or
+#   (at your option) any later version.
+#
+#   This program is distributed in the hope that it will be useful,
+#   but WITHOUT ANY WARRANTY; without even the implied warranty of
+#   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#   GNU General Public License for more details.
+#
+#   You should have received a copy of the GNU General Public License
+#   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# in a UTF-8 locale, the byte that makes a multibyte character invalid has to
+# get the same treatment as any other byte: CTLESC and CTLNUL quoted, NUL
+# skipped, backslash an escape without -r.  Each case is run in a UTF-8 locale
+# and in the C locale, which keeps every byte, and must give the same result.
+
+. ./test-aux-functions
+
+# the value of $1, as hex bytes
+hexval()
+{
+	printf '%s' "$1" | LC_ALL=C od -An -tx1 | tr -d '\n' | _intl_normalize_spaces
+	echo
+}
+
+# a lost \001
+for LC_ALL in en_US.UTF-8 C; do
+	printf '\177\302\001a b\n' | { IFS= read -r l; hexval "$l"; }
+	printf '\001\302\001a\n' | { IFS= read -r l; hexval "$l"; }
+done
+
+# a \001 lost from the first field read -a splits off
+for LC_ALL in en_US.UTF-8 C; do
+	printf '\177\302\001a b' | { read -r -d '' -a xs; hexval "${xs[0]}"; }
+done
+
+# a NUL ending the value
+for LC_ALL in en_US.UTF-8 C; do
+	printf '\302\000ab\n' | { IFS= read -r l; hexval "$l"; }
+done
+
+# a backslash kept without -r, and a backslash-newline that doesn't continue
+for LC_ALL in en_US.UTF-8 C; do
+	printf '\302\\x\n' | { IFS= read l; hexval "$l"; }
+	printf '\302\\\nx\n' | { IFS= read l; hexval "$l"; }
+done
+
+# the delimiter right after the lead byte still ends the record
+for LC_ALL in en_US.UTF-8 C; do
+	printf '\302:ab:' | { IFS= read -r -d : a; IFS= read -r -d : b; hexval "$a-$b"; }
+done
+
+# a count-limited read keeps the existing grouping of an invalid sequence.
+# Check a seekable file and a pipe, including a read from another descriptor.
+LC_ALL=en_US.UTF-8
+testdir=${TMPDIR:-/tmp}/read11-test-$$
+(umask 077; mkdir "$testdir") || exit 1
+trap 'rm -f "$testdir/input"; rmdir "$testdir"' EXIT
+printf '\302xy\n' > "$testdir/input"
+{
+	IFS= read -r -n 1 -u 3 first
+	IFS= read -r -u 3 rest
+	hexval "$first"
+	hexval "$rest"
+} 3< "$testdir/input"
+printf '\302xy\n' | {
+	IFS= read -r -n 1 first
+	IFS= read -r other <<<'other'
+	IFS= read -r rest
+	hexval "$first"
+	hexval "$other"
+	hexval "$rest"
+}
+unset LC_ALL

@@ -96,7 +96,7 @@
 \entry{arrays}{110}{arrays}
 \entry{directory stack}{112}{directory stack}
 \entry{prompting}{114}{prompting}
-\entry{restricted shell}{115}{restricted shell}
+\entry{restricted shell}{116}{restricted shell}
 \entry{POSIX description}{116}{POSIX description}
 \entry{POSIX Mode}{117}{POSIX Mode}
 \entry{Compatibility Level}{122}{Compatibility Level}
@@ -115,16 +115,16 @@
 \entry{kill ring}{133}{kill ring}
 \entry{initialization file, readline}{134}{initialization file, readline}
 \entry{variables, readline}{135}{variables, readline}
-\entry{programmable completion}{159}{programmable completion}
+\entry{programmable completion}{160}{programmable completion}
 \entry{completion builtins}{162}{completion builtins}
 \entry{History, how to use}{168}{History, how to use}
 \entry{command history}{169}{command history}
 \entry{history list}{169}{history list}
 \entry{history builtins}{170}{history builtins}
 \entry{history expansion}{172}{history expansion}
-\entry{event designators}{173}{event designators}
-\entry{history events}{173}{history events}
-\entry{installation}{176}{installation}
-\entry{configuration}{176}{configuration}
-\entry{Bash installation}{176}{Bash installation}
-\entry{Bash configuration}{176}{Bash configuration}
+\entry{event designators}{174}{event designators}
+\entry{history events}{174}{history events}
+\entry{installation}{177}{installation}
+\entry{configuration}{177}{configuration}
+\entry{Bash installation}{177}{Bash installation}
+\entry{Bash configuration}{177}{Bash configuration}

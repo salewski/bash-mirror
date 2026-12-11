@@ -52,7 +52,7 @@
 \entry{\code {BASH_XTRACEFD}}{90}
 \entry{\code {BASHOPTS}}{87}
 \entry{\code {BASHPID}}{87}
-\entry{\code {bell-style}}{135}
+\entry{\code {bell-style}}{136}
 \entry{\code {bind-tty-special-chars}}{136}
 \entry{\code {blink-matching-paren}}{136}
 \initial {C}
@@ -71,8 +71,8 @@
 \entry{\code {COMP_WORDS}}{91}
 \entry{\code {completion-display-width}}{136}
 \entry{\code {completion-ignore-case}}{136}
-\entry{\code {completion-map-case}}{136}
-\entry{\code {completion-prefix-display-length}}{136}
+\entry{\code {completion-map-case}}{137}
+\entry{\code {completion-prefix-display-length}}{137}
 \entry{\code {completion-query-items}}{137}
 \entry{\code {COMPREPLY}}{91}
 \entry{\code {convert-meta}}{137}
@@ -83,7 +83,7 @@
 \initial {E}
 \entry{\code {echo-control-characters}}{137}
 \entry{\code {editing-mode}}{137}
-\entry{\code {emacs-mode-string}}{137}
+\entry{\code {emacs-mode-string}}{138}
 \entry{\code {EMACS}}{92}
 \entry{\code {enable-active-region The}}{138}
 \entry{\code {enable-bracketed-paste}}{138}
@@ -98,7 +98,7 @@
 \initial {F}
 \entry{\code {FCEDIT}}{92}
 \entry{\code {FIGNORE}}{92}
-\entry{\code {force-meta-prefix}}{138}
+\entry{\code {force-meta-prefix}}{139}
 \entry{\code {FUNCNAME}}{92}
 \entry{\code {FUNCNEST}}{93}
 \initial {G}
@@ -126,10 +126,10 @@
 \entry{\code {IGNOREEOF}}{95}
 \entry{\code {input-meta}}{139}
 \entry{\code {INPUTRC}}{95}
-\entry{\code {INSIDE_EMACS}}{95}
+\entry{\code {INSIDE_EMACS}}{96}
 \entry{\code {isearch-terminators}}{139}
 \initial {K}
-\entry{\code {keymap}}{139}
+\entry{\code {keymap}}{140}
 \initial {L}
 \entry{\code {LANG}}{8, 96}
 \entry{\code {LC_ALL}}{96}
@@ -154,12 +154,12 @@
 \initial {O}
 \entry{\code {OLDPWD}}{96}
 \entry{\code {OPTARG}}{86}
-\entry{\code {OPTERR}}{96}
+\entry{\code {OPTERR}}{97}
 \entry{\code {OPTIND}}{86}
-\entry{\code {OSTYPE}}{96}
+\entry{\code {OSTYPE}}{97}
 \entry{\code {output-meta}}{140}
 \initial {P}
-\entry{\code {page-completions}}{140}
+\entry{\code {page-completions}}{141}
 \entry{\code {PATH}}{86}
 \entry{\code {PIPESTATUS}}{97}
 \entry{\code {POSIXLY_CORRECT}}{97}
@@ -194,12 +194,14 @@
 \initial {T}
 \entry{\code {TEXTDOMAIN}}{8}
 \entry{\code {TEXTDOMAINDIR}}{8}
-\entry{\code {TIMEFORMAT}}{98}
+\entry{\code {TIMEFORMAT}}{99}
 \entry{\code {TMOUT}}{99}
 \entry{\code {TMPDIR}}{99}
 \initial {U}
 \entry{\code {UID}}{99}
 \initial {V}
-\entry{\code {vi-cmd-mode-string}}{141}
+\entry{\code {vi-cmd-mode-string}}{142}
 \entry{\code {vi-ins-mode-string}}{142}
 \entry{\code {visible-stats}}{142}
+\initial {X}
+\entry{\code {XDG_CONFIG_HOME}}{99}

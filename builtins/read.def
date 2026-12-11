@@ -130,7 +130,7 @@ static void uw_bashline_reset_event_hook (void *);
 #endif
 static SHELL_VAR *bind_read_variable (char *, char *, int);
 #if defined (HANDLE_MULTIBYTE)
-static int read_mbchar (int, char *, int, int, int, int);
+static int read_mbchar (int, char *, int, int, int, int, int);
 #endif
 static void ttyrestore (struct ttsave *);
 static void uw_ttyrestore (void *);
@@ -929,7 +929,7 @@ add_char:
 	  else
 #  endif
 	  if (locale_utf8locale == 0 || ((c & 0x80) != 0))
-	    i += read_mbchar (fd, input_string, i, c, delim, unbuffered_read);
+	    i += read_mbchar (fd, input_string, i, c, delim, unbuffered_read, nchars == 0);
 	}
 #endif
 
@@ -1216,7 +1216,7 @@ bind_read_variable (char *name, char *value, int flags)
 
 #if defined (HANDLE_MULTIBYTE)
 static int
-read_mbchar (int fd, char *string, int ind, int ch, int delim, int unbuffered)
+read_mbchar (int fd, char *string, int ind, int ch, int delim, int unbuffered, int push_invalid)
 {
   char mbchar[MB_LEN_MAX + 1];
   int i, n, r, delim_ind;
@@ -1257,14 +1257,22 @@ read_mbchar (int fd, char *string, int ind, int ch, int delim, int unbuffered)
 	}
       else if (ret == (size_t)-1)
 	{
-	  /* If we read (i > 1) a delimiter character (delim_ind >= 1)
-	     that is a part of this invalid multibyte character, we can't
-	     just add it to the input string and treat it as a byte.
-	     We need to push it and everything we read after it back so a
-	     subsequent zread will pick it up. */
-	  if (i > 1 && delim_ind >= 1)
+	  /* If we read (i > 1) a byte that makes this an invalid multibyte
+	     character, it might be a delimiter character (delim_ind >= 1) or
+	     a special character (backslash, NUL, CTLESC, CTLNUL) that has
+	     to be handled by the caller (push_invalid == 1). In any case,
+	     we can't just add it to the input string and treat it as a byte.
+	     If it's a delimiter, we need to push it and everything we read
+	     after it back so a subsequent zread will pick it up. If it's a
+	     special character, and the caller tells us to, we push it back
+	     for zread as well.
+	     Either way, we abandon this multibyte character. */
+	  if (i > 1 && (delim_ind >= 1 || push_invalid))
 	    {
 	      size_t j;
+
+	      if (delim_ind < 1)
+		delim_ind = i - 1;
 	      for (j = delim_ind; j < i; j++)
 		zungetc ((unsigned char)mbchar[j]);
 	      i = delim_ind;

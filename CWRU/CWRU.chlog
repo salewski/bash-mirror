@@ -13610,7 +13610,7 @@ shell.c
 				   ----
 expr.c
 	- readtok: if expr_skipsubscript finds an empty subscript, make it an
-	  evaluation error with a `bad subscipt' error message to be
+	  evaluation error with a `bad subscript' error message to be
 	  consistent with other expansions
 	  From a report by Ilya Zakharevich <nospam-abuse@ilyaz.org>
 
@@ -13647,3 +13647,83 @@ lib/readline/display.c
 	  not complete. Break out if we hit the end of either the new or old
 	  lines
 	  Report and patch from Sol Yin <sol@solyin.com>
+
+builtins/read.def
+	- read_mbchar: now takes an additional argument telling it to push a
+	  byte that causes a multibyte character to become invalid back for
+	  a subsequent zread call, and immediately abandon the multibyte
+	  character. Otherwise, we can ignore characters that need to be
+	  treated specially (backspace, NUL, CTLESC, CTLNUL, etc.). Changed
+	  callers. The read -n/-N uses simply read bytes/characters and don't
+	  need to do this, so we need the additional argument instead of
+	  doing it unconditionally.
+	  Report and patch from Kyle Maclean <kyle@maclean.co.za>
+
+				   12/7
+				   ----
+lib/readline/search.c
+	- _rl_nsearch_cleanup: make some changes analogous to incremental search
+	  cleanup fixes of 8/19/2025 to make sure we turn off STATE_NSEARCH
+	  first and set _rl_nscxt to NULL before trying to dispose it
+	  Inspired by https://savannah.gnu.org/bugs/?68989
+
+				   12/8
+				   ----
+support/shobj-conf
+	- mingw,cygwin,msys: use --export-all-symbols in SHOBJ_LDFLAGS; that
+	  is the correct unabbreviated name
+	  Report from Carlo B. <carlo.bramini@gmail.com>
+
+jobs.c
+	- wait_for: when restoring the SIGINT handler after the child reaping
+	  loop, check for SIGINT that may have arrived after reaping the child
+	  but before unsetting waiting_for_child and call a trap handler if
+	  SIGINT is trapped
+	  Report and fix from Doug Lauder <doug.lauder@mattermost.com>
+
+				   12/11
+				   -----
+lib/readline/parse-colors.c
+	- default_color_indicator: copy of the default state of _rl_color_indicator
+	  so it can be restored if $LS_COLORS is invalid or the parse fails.
+	  Set in rl_parse_colors, used in dispose_color_buf
+	- dispose_color_buf: new function, free and unset all memory used to
+	  parse $LS_COLORS and save the values in it. Called on parse failure
+	  from rl_parse_colors and before attempting to parse a new value of
+	  $LS_COLORS in rl_reparse_colors. Prevents referencing freed memory
+	  after a parse failure or after LS_COLORS is unset
+	  Report and patch from Özgün Kültekin <ozgun@wakefield.co>
+
+lib/readline/rlconf.h
+	- XDG_INPUTRC: the pathname used for the inputrc file in an XDG
+	  startup file environment
+	- XDG_CONFIG_HOME_DEFAULT: the default directory for the root of the
+	  XDG config file tree if $XDG_HOME is not set or is not an absolute
+	  pathname
+	- XDG_STARTUP_FILE_SUPPORT: define to 1 if you want support for
+	  startup files using the XDG directory hierarchy
+
+lib/readline/bind.c
+	- _rl_xdg_init_file: new function, constructs absolute pathname to an
+	  inputrc file using $XDG_HOME/XDG_INPUTRC in new memory and returns it
+	- rl_read_init_file: add the XDG init file as a candidate inputrc
+	  file if reading ~/.inputrc fails
+
+lib/readline/doc/readline.3,lib/readline/doc/rluser.texi,doc/bash.1
+	- document new XDG readline inputrc file support
+	  Patch from Yiyu Zhou <yiyu@yiyuzhou.io>
+
+config-top.h
+	- XDG_STARTUP_FILE_SUPPORT, XDG_CONFIG_HOME_DEFAULT, XDG_PROJECT_DEFAULT,
+	  XDG_BASH_PROFILE, XDG_BASHRC, XDG_BASH_LOGOUT: new defines to control
+	  behavior of XDG spec conformant startup file behavior
+
+shell.c
+	- execute_xdg_startup_file: given a filename, construct a full
+	  pathname under XDG_CONFIG_HOME and call maybe_execute_file on it,
+	  returning the result
+	- execute_profile_file, execute_bashrc_file, execute_bash_logout:
+	  if we have support enabled, add sourcing xdg spec-conformant versions
+	  of these startup (and exit) files
+	  Requested several times over the past decade; e.g.,
+	  https://savannah.gnu.org/support/?108134

@@ -3211,6 +3211,17 @@ itrace("wait_for: blocking wait for %d returns %d child = %p", (int)pid, r, chil
 
   /* Restore the original SIGINT signal handler before we return. */
   restore_sigint_handler ();
+  /* Check for signals that happen before the signal disposition is modified. */
+  if (wait_sigint_received && waiting_for_child == 0)
+    {
+      wait_sigint_received = 0;
+      if (signal_is_trapped (SIGINT) && trap_to_sighandler (SIGINT) == trap_handler)
+        trap_handler (SIGINT);
+#if 0
+      else
+        kill (getpid(), SIGINT);		/* XXX */
+#endif
+    }
 
   /* The exit state of the command is either the termination state of the
      child, or the termination state of the job.  If a job, the status

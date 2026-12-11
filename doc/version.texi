@@ -2,10 +2,10 @@
 Copyright (C) 1988-2026 Free Software Foundation, Inc.
 @end ignore
 
-@set LASTCHANGE Wed Nov 11 09:47:03 EST 2026
+@set LASTCHANGE Fri Dec 11 14:55:02 EST 2026
 
 @set EDITION 5.4
 @set VERSION 5.4
 
-@set UPDATED 11 November 2026
-@set UPDATED-MONTH November 2026
+@set UPDATED 11 December 2026
+@set UPDATED-MONTH December 2026

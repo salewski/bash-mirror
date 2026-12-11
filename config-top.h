@@ -88,6 +88,9 @@
    reply to the select query is an empty line. */
 #define KSH_COMPATIBLE_SELECT
 
+/* Default interactive login shell startup file. */
+#define DEFAULT_PROFILE "~/.bash_profile"
+
 /* Default interactive shell startup file. */
 #define DEFAULT_BASHRC "~/.bashrc"
 
@@ -96,6 +99,37 @@
 
 /* System-wide .bash_logout for login shells. */
 /* #define SYS_BASH_LOGOUT "/etc/bash.bash_logout" */
+
+/* Define to 1 if you want support for the XDG startup file hierarchy using
+   "bash" (overridden by PACKAGE) as the package name. */
+#define XDG_STARTUP_FILE_SUPPORT 1
+
+#if !defined (XDG_CONFIG_HOME_DEFAULT)
+/* The XDG base directory for configuration files if $XDG_CONFIG_HOME is
+   unset or is not an absolute file name. */
+#define XDG_CONFIG_HOME_DEFAULT "~/.config"
+#endif
+
+#if defined (PACKAGE)
+#  define XDG_PROJECT_DEFAULT PACKAGE
+#else
+#  define XDG_PROJECT_DEFAULT "bash"
+#endif
+
+/* The name of the user-specific bash profile login shell startup file
+   relative to the XDG base directory for configuration files. Bash tries
+   this file if it cannot read ~/.bash_profile or ~/.bash_login. */
+#define XDG_BASH_PROFILE "bash_profile"
+
+/* The name of the user-specific bashrc file relative to the XDG base 
+   directory for configuration files. Bash tries this file if it
+   cannot read DEFAULT_BASHRC. */
+#define XDG_BASHRC "bashrc"
+
+/* The name of the user-specific bash logout file for interactive login
+   shells relative to the XDG base directory for configuration files.
+   Bash tries this file if it cannot read ~/.bash_logout. */
+#define XDG_BASH_LOGOUT "bash_logout"
 
 /* Define this to make non-interactive shells begun with argv[0][0] == '-'
    run the startup files when not in posix mode. */

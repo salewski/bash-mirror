@@ -1,5 +1,5 @@
 \initial {A}
-\entry{\code {abort (C-g)}}{156}
+\entry{\code {abort (C-g)}}{157}
 \entry{\code {accept-line (Newline or Return)}}{149}
 \entry{\code {alias-expand-line ()}}{159}
 \initial {B}
@@ -10,7 +10,7 @@
 \entry{\code {backward-word (M-b)}}{148}
 \entry{\code {beginning-of-history (M-<)}}{149}
 \entry{\code {beginning-of-line (C-a)}}{148}
-\entry{\code {bracketed-paste-begin ()}}{151}
+\entry{\code {bracketed-paste-begin ()}}{152}
 \initial {C}
 \entry{\code {call-last-kbd-macro (C-x e)}}{156}
 \entry{\code {capitalize-word (M-c)}}{152}
@@ -21,12 +21,12 @@
 \entry{\code {complete (\key {TAB})}}{154}
 \entry{\code {complete-command (M-!)}}{156}
 \entry{\code {complete-filename (M-/)}}{155}
-\entry{\code {complete-hostname (M-@)}}{155}
+\entry{\code {complete-hostname (M-@)}}{156}
 \entry{\code {complete-into-braces (M-{\tt \char 123})}}{156}
 \entry{\code {complete-username (M-~)}}{155}
-\entry{\code {complete-variable (M-$)}}{155}
-\entry{\code {copy-backward-word ()}}{153}
-\entry{\code {copy-forward-word ()}}{153}
+\entry{\code {complete-variable (M-$)}}{156}
+\entry{\code {copy-backward-word ()}}{154}
+\entry{\code {copy-forward-word ()}}{154}
 \entry{\code {copy-region-as-kill ()}}{153}
 \initial {D}
 \entry{\code {dabbrev-expand ()}}{156}
@@ -72,19 +72,21 @@
 \entry{\code {insert-completions (M-*)}}{154}
 \entry{\code {insert-last-argument (M-. or M-_)}}{159}
 \initial {K}
-\entry{\code {kill-line (C-k)}}{152}
+\entry{\code {kill-line (C-k)}}{153}
 \entry{\code {kill-region ()}}{153}
 \entry{\code {kill-whole-line ()}}{153}
 \entry{\code {kill-word (M-d)}}{153}
 \initial {M}
 \entry{\code {magic-space ()}}{159}
-\entry{\code {menu-complete ()}}{154}
+\entry{\code {menu-complete ()}}{155}
 \entry{\code {menu-complete-backward ()}}{155}
 \initial {N}
 \entry{\code {next-history (C-n)}}{149}
 \entry{\code {next-screen-line ()}}{149}
 \entry{\code {non-incremental-forward-search-history (M-n)}}{150}
+\entry{\code {non-incremental-forward-search-history-again ()}}{150}
 \entry{\code {non-incremental-reverse-search-history (M-p)}}{150}
+\entry{\code {non-incremental-reverse-search-history-again ()}}{150}
 \initial {O}
 \entry{\code {operate-and-get-next (C-o)}}{151}
 \entry{\code {overwrite-mode ()}}{152}
@@ -94,24 +96,24 @@
 \entry{\code {possible-filename-completions (C-x /)}}{155}
 \entry{\code {possible-hostname-completions (C-x @)}}{156}
 \entry{\code {possible-username-completions (C-x ~)}}{155}
-\entry{\code {possible-variable-completions (C-x $)}}{155}
+\entry{\code {possible-variable-completions (C-x $)}}{156}
 \entry{\code {prefix-meta (\key {ESC})}}{157}
 \entry{\code {previous-history (C-p)}}{149}
 \entry{\code {previous-screen-line ()}}{149}
 \entry{\code {print-last-kbd-macro ()}}{156}
 \initial {Q}
-\entry{\code {quoted-insert (C-q or C-v)}}{151}
+\entry{\code {quoted-insert (C-q or C-v)}}{152}
 \initial {R}
-\entry{\code {re-read-init-file (C-x C-r)}}{156}
+\entry{\code {re-read-init-file (C-x C-r)}}{157}
 \entry{\code {redraw-current-line ()}}{149}
 \entry{\code {reverse-search-history (C-r)}}{149}
 \entry{\code {revert-line (M-r)}}{157}
 \initial {S}
-\entry{\code {self-insert (a, b, A, 1, !, \dots {})}}{151}
+\entry{\code {self-insert (a, b, A, 1, !, \dots {})}}{152}
 \entry{\code {set-mark (C-@)}}{157}
 \entry{\code {shell-backward-kill-word ()}}{153}
 \entry{\code {shell-backward-word (M-C-b)}}{148}
-\entry{\code {shell-expand-and-requote-line ()}}{158}
+\entry{\code {shell-expand-and-requote-line ()}}{159}
 \entry{\code {shell-expand-line (M-C-e)}}{158}
 \entry{\code {shell-forward-word (M-C-f)}}{148}
 \entry{\code {shell-kill-word (M-C-d)}}{153}
@@ -131,7 +133,7 @@
 \entry{\code {unix-word-rubout (C-w)}}{153}
 \entry{\code {upcase-word (M-u)}}{152}
 \initial {Y}
-\entry{\code {yank (C-y)}}{153}
-\entry{\code {yank-last-arg (M-. or M-_)}}{150}
-\entry{\code {yank-nth-arg (M-C-y)}}{150}
+\entry{\code {yank (C-y)}}{154}
+\entry{\code {yank-last-arg (M-. or M-_)}}{151}
+\entry{\code {yank-nth-arg (M-C-y)}}{151}
 \entry{\code {yank-pop (M-y)}}{154}

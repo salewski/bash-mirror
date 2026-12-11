@@ -20,21 +20,23 @@
 \entry{forward-search-history (C-s)}{150}{\code {forward-search-history (C-s)}}
 \entry{non-incremental-reverse-search-history (M-p)}{150}{\code {non-incremental-reverse-search-history (M-p)}}
 \entry{non-incremental-forward-search-history (M-n)}{150}{\code {non-incremental-forward-search-history (M-n)}}
+\entry{non-incremental-reverse-search-history-again ()}{150}{\code {non-incremental-reverse-search-history-again ()}}
+\entry{non-incremental-forward-search-history-again ()}{150}{\code {non-incremental-forward-search-history-again ()}}
 \entry{history-search-backward ()}{150}{\code {history-search-backward ()}}
 \entry{history-search-forward ()}{150}{\code {history-search-forward ()}}
 \entry{history-substring-search-backward ()}{150}{\code {history-substring-search-backward ()}}
 \entry{history-substring-search-forward ()}{150}{\code {history-substring-search-forward ()}}
-\entry{yank-nth-arg (M-C-y)}{150}{\code {yank-nth-arg (M-C-y)}}
-\entry{yank-last-arg (M-. or M-_)}{150}{\code {yank-last-arg (M-. or M-_)}}
+\entry{yank-nth-arg (M-C-y)}{151}{\code {yank-nth-arg (M-C-y)}}
+\entry{yank-last-arg (M-. or M-_)}{151}{\code {yank-last-arg (M-. or M-_)}}
 \entry{operate-and-get-next (C-o)}{151}{\code {operate-and-get-next (C-o)}}
 \entry{fetch-history ()}{151}{\code {fetch-history ()}}
 \entry{end-of-file (usually C-d)}{151}{\code {\i {end-of-file} (usually C-d)}}
 \entry{delete-char (C-d)}{151}{\code {delete-char (C-d)}}
 \entry{backward-delete-char (Rubout)}{151}{\code {backward-delete-char (Rubout)}}
 \entry{forward-backward-delete-char ()}{151}{\code {forward-backward-delete-char ()}}
-\entry{quoted-insert (C-q or C-v)}{151}{\code {quoted-insert (C-q or C-v)}}
-\entry{self-insert (a, b, A, 1, !, ...{})}{151}{\code {self-insert (a, b, A, 1, !, \dots {})}}
-\entry{bracketed-paste-begin ()}{151}{\code {bracketed-paste-begin ()}}
+\entry{quoted-insert (C-q or C-v)}{152}{\code {quoted-insert (C-q or C-v)}}
+\entry{self-insert (a, b, A, 1, !, ...{})}{152}{\code {self-insert (a, b, A, 1, !, \dots {})}}
+\entry{bracketed-paste-begin ()}{152}{\code {bracketed-paste-begin ()}}
 \entry{transpose-chars (C-t)}{152}{\code {transpose-chars (C-t)}}
 \entry{transpose-words (M-t)}{152}{\code {transpose-words (M-t)}}
 \entry{shell-transpose-words (M-C-t)}{152}{\code {shell-transpose-words (M-C-t)}}
@@ -42,7 +44,7 @@
 \entry{downcase-word (M-l)}{152}{\code {downcase-word (M-l)}}
 \entry{capitalize-word (M-c)}{152}{\code {capitalize-word (M-c)}}
 \entry{overwrite-mode ()}{152}{\code {overwrite-mode ()}}
-\entry{kill-line (C-k)}{152}{\code {kill-line (C-k)}}
+\entry{kill-line (C-k)}{153}{\code {kill-line (C-k)}}
 \entry{backward-kill-line (C-x Rubout)}{153}{\code {backward-kill-line (C-x Rubout)}}
 \entry{unix-line-discard (C-u)}{153}{\code {unix-line-discard (C-u)}}
 \entry{kill-whole-line ()}{153}{\code {kill-whole-line ()}}
@@ -55,16 +57,16 @@
 \entry{delete-horizontal-space ()}{153}{\code {delete-horizontal-space ()}}
 \entry{kill-region ()}{153}{\code {kill-region ()}}
 \entry{copy-region-as-kill ()}{153}{\code {copy-region-as-kill ()}}
-\entry{copy-backward-word ()}{153}{\code {copy-backward-word ()}}
-\entry{copy-forward-word ()}{153}{\code {copy-forward-word ()}}
-\entry{yank (C-y)}{153}{\code {yank (C-y)}}
+\entry{copy-backward-word ()}{154}{\code {copy-backward-word ()}}
+\entry{copy-forward-word ()}{154}{\code {copy-forward-word ()}}
+\entry{yank (C-y)}{154}{\code {yank (C-y)}}
 \entry{yank-pop (M-y)}{154}{\code {yank-pop (M-y)}}
 \entry{digit-argument (M-0, M-1, ...{} M--)}{154}{\code {digit-argument (\kbd {M-0}, \kbd {M-1}, \dots {} \kbd {M--})}}
 \entry{universal-argument ()}{154}{\code {universal-argument ()}}
 \entry{complete (TAB)}{154}{\code {complete (\key {TAB})}}
 \entry{possible-completions (M-?)}{154}{\code {possible-completions (M-?)}}
 \entry{insert-completions (M-*)}{154}{\code {insert-completions (M-*)}}
-\entry{menu-complete ()}{154}{\code {menu-complete ()}}
+\entry{menu-complete ()}{155}{\code {menu-complete ()}}
 \entry{menu-complete-backward ()}{155}{\code {menu-complete-backward ()}}
 \entry{export-completions ()}{155}{\code {export-completions ()}}
 \entry{delete-char-or-list ()}{155}{\code {delete-char-or-list ()}}
@@ -72,9 +74,9 @@
 \entry{possible-filename-completions (C-x /)}{155}{\code {possible-filename-completions (C-x /)}}
 \entry{complete-username (M-~)}{155}{\code {complete-username (M-~)}}
 \entry{possible-username-completions (C-x ~)}{155}{\code {possible-username-completions (C-x ~)}}
-\entry{complete-variable (M-$)}{155}{\code {complete-variable (M-$)}}
-\entry{possible-variable-completions (C-x $)}{155}{\code {possible-variable-completions (C-x $)}}
-\entry{complete-hostname (M-@)}{155}{\code {complete-hostname (M-@)}}
+\entry{complete-variable (M-$)}{156}{\code {complete-variable (M-$)}}
+\entry{possible-variable-completions (C-x $)}{156}{\code {possible-variable-completions (C-x $)}}
+\entry{complete-hostname (M-@)}{156}{\code {complete-hostname (M-@)}}
 \entry{possible-hostname-completions (C-x @)}{156}{\code {possible-hostname-completions (C-x @)}}
 \entry{complete-command (M-!)}{156}{\code {complete-command (M-!)}}
 \entry{possible-command-completions (C-x !)}{156}{\code {possible-command-completions (C-x !)}}
@@ -85,8 +87,8 @@
 \entry{end-kbd-macro (C-x ))}{156}{\code {end-kbd-macro (C-x ))}}
 \entry{call-last-kbd-macro (C-x e)}{156}{\code {call-last-kbd-macro (C-x e)}}
 \entry{print-last-kbd-macro ()}{156}{\code {print-last-kbd-macro ()}}
-\entry{re-read-init-file (C-x C-r)}{156}{\code {re-read-init-file (C-x C-r)}}
-\entry{abort (C-g)}{156}{\code {abort (C-g)}}
+\entry{re-read-init-file (C-x C-r)}{157}{\code {re-read-init-file (C-x C-r)}}
+\entry{abort (C-g)}{157}{\code {abort (C-g)}}
 \entry{do-lowercase-version (M-A, M-B, M-x, ...{})}{157}{\code {do-lowercase-version (M-A, M-B, M-\var {x}, \dots {})}}
 \entry{prefix-meta (ESC)}{157}{\code {prefix-meta (\key {ESC})}}
 \entry{undo (C-_ or C-x C-u)}{157}{\code {undo (C-_ or C-x C-u)}}
@@ -107,7 +109,7 @@
 \entry{glob-expand-word (C-x *)}{158}{\code {glob-expand-word (C-x *)}}
 \entry{glob-list-expansions (C-x g)}{158}{\code {glob-list-expansions (C-x g)}}
 \entry{shell-expand-line (M-C-e)}{158}{\code {shell-expand-line (M-C-e)}}
-\entry{shell-expand-and-requote-line ()}{158}{\code {shell-expand-and-requote-line ()}}
+\entry{shell-expand-and-requote-line ()}{159}{\code {shell-expand-and-requote-line ()}}
 \entry{history-expand-line (M-^)}{159}{\code {history-expand-line (M-^)}}
 \entry{magic-space ()}{159}{\code {magic-space ()}}
 \entry{alias-expand-line ()}{159}{\code {alias-expand-line ()}}

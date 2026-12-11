@@ -21,7 +21,7 @@
 \entry{\code {continue}}{54}
 \initial {D}
 \entry{\code {declare}}{64}
-\entry{\code {dirs}}{112}
+\entry{\code {dirs}}{113}
 \entry{\code {disown}}{129}
 \initial {E}
 \entry{\code {echo}}{65}
@@ -53,7 +53,7 @@
 \initial {P}
 \entry{\code {popd}}{113}
 \entry{\code {printf}}{68}
-\entry{\code {pushd}}{113}
+\entry{\code {pushd}}{114}
 \entry{\code {pwd}}{56}
 \initial {R}
 \entry{\code {read}}{70}

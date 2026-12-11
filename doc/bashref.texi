@@ -6408,8 +6408,9 @@ intervening command (@pxref{Job Control}).
 The shell always postpones exiting if any jobs are stopped.
 
 @item checkwinsize
-If set, Bash checks the window size after each external (non-builtin)
-command and, if necessary, updates the values of
+If set, Bash checks the window size after each
+foreground external (non-builtin) simple command or subshell
+and, if necessary, updates the values of
 @env{LINES} and @env{COLUMNS},
 using the file descriptor associated with stderr if it is a terminal.
 This option is enabled by default.
@@ -7713,6 +7714,10 @@ line buffer, for use with
 The default variable for the @code{read} builtin;
 set to the line read when @code{read} is not supplied a variable name
 argument.
+@code{REPLY}
+is also used to return a value from the
+$@{| @var{command}; @}
+form of command substitution.
 
 @item SECONDS
 This variable expands to the number of seconds since the shell was started.
@@ -7826,6 +7831,12 @@ Bash creates temporary files for the shell's use.
 
 @item UID
 The numeric real user id of the current user.  This variable is readonly.
+
+@item XDG_CONFIG_HOME
+As described below (@pxref{Bash Startup Files}),
+Bash
+uses the value of this variable as a directory under which
+to look for startup files.
 
 @end vtable
 
@@ -8084,13 +8095,25 @@ Tilde Expansion (@pxref{Tilde Expansion}).
 
 Interactive shells are described in @ref{Interactive Shells}.
 
+In the cases below, If
+@code{XDG_CONFIG_HOME}
+is unset or its value is not an absolute pathname,
+Bash uses
+@file{~/.config}
+instead.
+
 @subsubheading Invoked as an interactive login shell, or with @option{--login}
 
 When Bash is invoked as an interactive login shell, or as a
 non-interactive shell with the @option{--login} option, it first reads and
 executes commands from the file @file{/etc/profile}, if that file exists.
-After reading that file, it looks for @file{~/.bash_profile},
-@file{~/.bash_login}, and @file{~/.profile}, in that order, and reads
+After reading that file, it looks for
+@file{~/.bash_profile},
+@file{~/.bash_login},
+@file{$XDG_CONFIG_HOME/bash/bash_profile},
+and
+@file{~/.profile},
+in that order, and reads
 and executes commands from the first one that exists and is readable.
 The
 @option{--noprofile}
@@ -8098,17 +8121,28 @@ option inhibits this behavior.
 
 When an interactive login shell exits,
 or a non-interactive login shell executes the @code{exit} builtin command,
-Bash reads and executes commands from
-the file @file{~/.bash_logout}, if it exists.
+Bash
+looks for
+@file{~/.bash_logout}
+and
+@file{$XDG_CONFIG_HOME/bash/bash_logout},
+in that order, and reads
+and executes commands from the first one that exists and is readable.
 
 @subsubheading Invoked as an interactive non-login shell
 
 When Bash runs as an interactive shell that is not a login shell, it
-reads and executes commands from @file{~/.bashrc}, if that file exists.
+looks for
+@file{~/.bashrc}
+and
+@file{$XDG_CONFIG_HOME/bash/bashrc},
+in that order, and reads
+and executes commands from the first one that exists and is readable.
 The @option{--norc} option inhibits this behavior.
 The @option{--rcfile @var{file}} option
 causes Bash to
-use @var{file} instead of @file{~/.bashrc}.
+use @var{file} instead of @file{~/.bashrc} or
+@file{$XDG_CONFIG_HOME/bash/bashrc}.
 
 So, typically, your @file{~/.bash_profile} contains the line
 @example

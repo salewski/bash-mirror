@@ -116,3 +116,23 @@ two three four
 IFS=[,] var=[abc] rest=[def,ghi]
 IFS=[] var=[abc] rest=[def,ghi]
 IFS=[ ] var=[  abc] rest=[def,ghi ]
+	read11.sub
+ 7f c2 01 61 20 62
+ 01 c2 01 61
+ 7f c2 01 61 20 62
+ 01 c2 01 61
+ 7f c2 01 61
+ 7f c2 01 61
+ c2 61 62
+ c2 61 62
+ c2 78
+ c2 78
+ c2 78
+ c2 78
+ c2 2d 61 62
+ c2 2d 61 62
+ c2 78
+ 79
+ c2 78
+ 6f 74 68 65 72
+ 79

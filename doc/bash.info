@@ -1,9 +1,9 @@
 This is bash.info, produced by makeinfo version 7.3 from bashref.texi.
 
 This text is a brief description of the features that are present in the
-Bash shell (version 5.4, 11 November 2026).
+Bash shell (version 5.4, 11 December 2026).
 
-   This is Edition 5.4, last updated 11 November 2026, of ‘The GNU Bash
+   This is Edition 5.4, last updated 11 December 2026, of ‘The GNU Bash
 Reference Manual’, for ‘Bash’, Version 5.4.
 
    Copyright © 1988-2026 Free Software Foundation, Inc.
@@ -26,10 +26,10 @@ Bash Features
 *************
 
 This text is a brief description of the features that are present in the
-Bash shell (version 5.4, 11 November 2026).  The Bash home page is
+Bash shell (version 5.4, 11 December 2026).  The Bash home page is
 <http://www.gnu.org/software/bash/>.
 
-   This is Edition 5.4, last updated 11 November 2026, of ‘The GNU Bash
+   This is Edition 5.4, last updated 11 December 2026, of ‘The GNU Bash
 Reference Manual’, for ‘Bash’, Version 5.4.
 
    Bash contains features that appear in other popular shells, and some
@@ -5293,11 +5293,11 @@ This builtin allows you to change additional optional shell behavior.
           always postpones exiting if any jobs are stopped.
 
      ‘checkwinsize’
-          If set, Bash checks the window size after each external
-          (non-builtin) command and, if necessary, updates the values of
-          ‘LINES’ and ‘COLUMNS’, using the file descriptor associated
-          with stderr if it is a terminal.  This option is enabled by
-          default.
+          If set, Bash checks the window size after each foreground
+          external (non-builtin) simple command or subshell and, if
+          necessary, updates the values of ‘LINES’ and ‘COLUMNS’, using
+          the file descriptor associated with stderr if it is a
+          terminal.  This option is enabled by default.
 
      ‘cmdhist’
           If set, Bash attempts to save all lines of a multiple-line
@@ -6414,7 +6414,9 @@ Variables::).
 
 ‘REPLY’
      The default variable for the ‘read’ builtin; set to the line read
-     when ‘read’ is not supplied a variable name argument.
+     when ‘read’ is not supplied a variable name argument.  ‘REPLY’ is
+     also used to return a value from the ${| COMMAND; } form of command
+     substitution.
 
 ‘SECONDS’
      This variable expands to the number of seconds since the shell was
@@ -6513,6 +6515,11 @@ Variables::).
 ‘UID’
      The numeric real user id of the current user.  This variable is
      readonly.
+
+‘XDG_CONFIG_HOME’
+     As described below (*note Bash Startup Files::), Bash uses the
+     value of this variable as a directory under which to look for
+     startup files.
 
 
 File: bash.info,  Node: Bash Features,  Next: Job Control,  Prev: Shell Variables,  Up: Top
@@ -6730,6 +6737,9 @@ Tilde Expansion::).
 
    Interactive shells are described in *note Interactive Shells::.
 
+   In the cases below, If ‘XDG_CONFIG_HOME’ is unset or its value is not
+an absolute pathname, Bash uses ‘~/.config’ instead.
+
 Invoked as an interactive login shell, or with ‘--login’
 ........................................................
 
@@ -6737,21 +6747,26 @@ When Bash is invoked as an interactive login shell, or as a
 non-interactive shell with the ‘--login’ option, it first reads and
 executes commands from the file ‘/etc/profile’, if that file exists.
 After reading that file, it looks for ‘~/.bash_profile’,
-‘~/.bash_login’, and ‘~/.profile’, in that order, and reads and executes
-commands from the first one that exists and is readable.  The
-‘--noprofile’ option inhibits this behavior.
+‘~/.bash_login’, ‘$XDG_CONFIG_HOME/bash/bash_profile’, and ‘~/.profile’,
+in that order, and reads and executes commands from the first one that
+exists and is readable.  The ‘--noprofile’ option inhibits this
+behavior.
 
    When an interactive login shell exits, or a non-interactive login
-shell executes the ‘exit’ builtin command, Bash reads and executes
-commands from the file ‘~/.bash_logout’, if it exists.
+shell executes the ‘exit’ builtin command, Bash looks for
+‘~/.bash_logout’ and ‘$XDG_CONFIG_HOME/bash/bash_logout’, in that order,
+and reads and executes commands from the first one that exists and is
+readable.
 
 Invoked as an interactive non-login shell
 .........................................
 
 When Bash runs as an interactive shell that is not a login shell, it
-reads and executes commands from ‘~/.bashrc’, if that file exists.  The
-‘--norc’ option inhibits this behavior.  The ‘--rcfile FILE’ option
-causes Bash to use FILE instead of ‘~/.bashrc’.
+looks for ‘~/.bashrc’ and ‘$XDG_CONFIG_HOME/bash/bashrc’, in that order,
+and reads and executes commands from the first one that exists and is
+readable.  The ‘--norc’ option inhibits this behavior.  The ‘--rcfile
+FILE’ option causes Bash to use FILE instead of ‘~/.bashrc’ or
+‘$XDG_CONFIG_HOME/bash/bashrc’.
 
    So, typically, your ‘~/.bash_profile’ contains the line
      if [ -f ~/.bashrc ]; then . ~/.bashrc; fi
@@ -8919,8 +8934,12 @@ putting commands in an “inputrc” file, conventionally in their home
 directory.  The name of this file is taken from the value of the shell
 variable ‘INPUTRC’.  If that variable is unset, the default is
 ‘~/.inputrc’.  If that file does not exist or cannot be read, Readline
-looks for ‘/etc/inputrc’.  The ‘bind’ builtin command can also be used
-to set Readline keybindings and variables.  *Note Bash Builtins::.
+looks for ‘$XDG_CONFIG_HOME/readline/inputrc’, as described by the XDG
+Base Directory Specification, or ‘~/.config/readline/inputrc’ if
+‘XDG_CONFIG_HOME’ is unset or its value is not an absolute file name.
+If neither file exists or can be read, Readline looks for
+‘/etc/inputrc’.  The ‘bind’ builtin command can also be used to set
+Readline keybindings and variables.  *Note Bash Builtins::.
 
    When a program that uses the Readline library starts up, Readline
 reads the init file and sets any variables and key bindings it contains.
@@ -13412,10 +13431,10 @@ D.3 Parameter and Variable Index
                                                               (line 352)
 * search-ignore-case:                    Readline Init File Syntax.
                                                               (line 359)
-* SECONDS:                               Bash Variables.      (line 721)
-* SHELL:                                 Bash Variables.      (line 731)
-* SHELLOPTS:                             Bash Variables.      (line 736)
-* SHLVL:                                 Bash Variables.      (line 746)
+* SECONDS:                               Bash Variables.      (line 723)
+* SHELL:                                 Bash Variables.      (line 733)
+* SHELLOPTS:                             Bash Variables.      (line 738)
+* SHLVL:                                 Bash Variables.      (line 748)
 * show-all-if-ambiguous:                 Readline Init File Syntax.
                                                               (line 364)
 * show-all-if-unmodified:                Readline Init File Syntax.
@@ -13424,21 +13443,22 @@ D.3 Parameter and Variable Index
                                                               (line 379)
 * skip-completed-text:                   Readline Init File Syntax.
                                                               (line 385)
-* SRANDOM:                               Bash Variables.      (line 751)
+* SRANDOM:                               Bash Variables.      (line 753)
 * TEXTDOMAIN:                            Creating Internationalized Scripts.
                                                               (line  51)
 * TEXTDOMAINDIR:                         Creating Internationalized Scripts.
                                                               (line  51)
-* TIMEFORMAT:                            Bash Variables.      (line 760)
-* TMOUT:                                 Bash Variables.      (line 799)
-* TMPDIR:                                Bash Variables.      (line 811)
-* UID:                                   Bash Variables.      (line 815)
+* TIMEFORMAT:                            Bash Variables.      (line 762)
+* TMOUT:                                 Bash Variables.      (line 801)
+* TMPDIR:                                Bash Variables.      (line 813)
+* UID:                                   Bash Variables.      (line 817)
 * vi-cmd-mode-string:                    Readline Init File Syntax.
                                                               (line 398)
 * vi-ins-mode-string:                    Readline Init File Syntax.
                                                               (line 409)
 * visible-stats:                         Readline Init File Syntax.
                                                               (line 420)
+* XDG_CONFIG_HOME:                       Bash Variables.      (line 821)
 
 
 File: bash.info,  Node: Function Index,  Next: Concept Index,  Prev: Variable Index,  Up: Indexes
@@ -13889,81 +13909,81 @@ Node: Bash Builtins182363
 Node: Modifying Shell Behavior220290
 Node: The Set Builtin220632
 Node: The Shopt Builtin232758
-Node: Special Builtins250306
-Node: Shell Variables251295
-Node: Bourne Shell Variables251729
-Node: Bash Variables254237
-Node: Bash Features293541
-Node: Invoking Bash294555
-Node: Bash Startup Files301785
-Node: Interactive Shells307145
-Node: What is an Interactive Shell?307553
-Node: Is this Shell Interactive?308215
-Node: Interactive Shell Behavior309039
-Node: Bash Conditional Expressions312800
-Node: Shell Arithmetic318217
-Node: Aliases321544
-Node: Arrays324678
-Node: The Directory Stack332781
-Node: Directory Stack Builtins333578
-Node: Controlling the Prompt338023
-Node: The Restricted Shell341141
-Node: Bash POSIX Mode344176
-Node: Shell Compatibility Mode364135
-Node: Job Control373524
-Node: Job Control Basics373981
-Node: Job Control Builtins380349
-Node: Job Control Variables387137
-Node: Command Line Editing388368
-Node: Introduction and Notation390071
-Node: Readline Interaction392423
-Node: Readline Bare Essentials393611
-Node: Readline Movement Commands395419
-Node: Readline Killing Commands396415
-Node: Readline Arguments398438
-Node: Searching399528
-Node: Readline Init File401771
-Node: Readline Init File Syntax403074
-Node: Conditional Init Constructs430025
-Node: Sample Init File434410
-Node: Bindable Readline Commands437530
-Node: Commands For Moving439068
-Node: Commands For History441532
-Node: Commands For Text447689
-Node: Commands For Killing451814
-Node: Numeric Arguments454602
-Node: Commands For Completion455754
-Node: Keyboard Macros461450
-Node: Miscellaneous Commands462151
-Node: Readline vi Mode469694
-Node: Programmable Completion470671
-Node: Programmable Completion Builtins480407
-Node: A Programmable Completion Example492144
-Node: Using History Interactively497489
-Node: Bash History Facilities498170
-Node: Bash History Builtins502836
-Node: History Interaction510431
-Node: Event Designators515381
-Node: Word Designators516959
-Node: Modifiers519351
-Node: Installing Bash521288
-Node: Basic Installation522404
-Node: Compilers and Options526280
-Node: Compiling For Multiple Architectures527030
-Node: Installation Names528783
-Node: Specifying the System Type531017
-Node: Sharing Defaults531763
-Node: Operation Controls532477
-Node: Optional Features533496
-Node: Reporting Bugs546219
-Node: Major Differences From The Bourne Shell547576
-Node: GNU Free Documentation License569003
-Node: Indexes594180
-Node: Builtin Index594631
-Node: Reserved Word Index601729
-Node: Variable Index604174
-Node: Function Index621587
-Node: Concept Index636012
+Node: Special Builtins250336
+Node: Shell Variables251325
+Node: Bourne Shell Variables251759
+Node: Bash Variables254267
+Node: Bash Features293857
+Node: Invoking Bash294871
+Node: Bash Startup Files302101
+Node: Interactive Shells307859
+Node: What is an Interactive Shell?308267
+Node: Is this Shell Interactive?308929
+Node: Interactive Shell Behavior309753
+Node: Bash Conditional Expressions313514
+Node: Shell Arithmetic318931
+Node: Aliases322258
+Node: Arrays325392
+Node: The Directory Stack333495
+Node: Directory Stack Builtins334292
+Node: Controlling the Prompt338737
+Node: The Restricted Shell341855
+Node: Bash POSIX Mode344890
+Node: Shell Compatibility Mode364849
+Node: Job Control374238
+Node: Job Control Basics374695
+Node: Job Control Builtins381063
+Node: Job Control Variables387851
+Node: Command Line Editing389082
+Node: Introduction and Notation390785
+Node: Readline Interaction393137
+Node: Readline Bare Essentials394325
+Node: Readline Movement Commands396133
+Node: Readline Killing Commands397129
+Node: Readline Arguments399152
+Node: Searching400242
+Node: Readline Init File402485
+Node: Readline Init File Syntax404054
+Node: Conditional Init Constructs431005
+Node: Sample Init File435390
+Node: Bindable Readline Commands438510
+Node: Commands For Moving440048
+Node: Commands For History442512
+Node: Commands For Text448669
+Node: Commands For Killing452794
+Node: Numeric Arguments455582
+Node: Commands For Completion456734
+Node: Keyboard Macros462430
+Node: Miscellaneous Commands463131
+Node: Readline vi Mode470674
+Node: Programmable Completion471651
+Node: Programmable Completion Builtins481387
+Node: A Programmable Completion Example493124
+Node: Using History Interactively498469
+Node: Bash History Facilities499150
+Node: Bash History Builtins503816
+Node: History Interaction511411
+Node: Event Designators516361
+Node: Word Designators517939
+Node: Modifiers520331
+Node: Installing Bash522268
+Node: Basic Installation523384
+Node: Compilers and Options527260
+Node: Compiling For Multiple Architectures528010
+Node: Installation Names529763
+Node: Specifying the System Type531997
+Node: Sharing Defaults532743
+Node: Operation Controls533457
+Node: Optional Features534476
+Node: Reporting Bugs547199
+Node: Major Differences From The Bourne Shell548556
+Node: GNU Free Documentation License569983
+Node: Indexes595160
+Node: Builtin Index595611
+Node: Reserved Word Index602709
+Node: Variable Index605154
+Node: Function Index622640
+Node: Concept Index637065
 
 End Tag Table
 

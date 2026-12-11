@@ -1116,7 +1116,32 @@ execute_env_file (char *env_file)
     }
 }
 
-/* Execute /etc/profile and one of the personal login shell initialization files. */
+#if XDG_STARTUP_FILE_SUPPORT
+static int
+execute_xdg_startup_file (const char *fn)
+{
+  const char *config_home;
+  char *full_path;
+  int r;
+
+  config_home = get_string_value ("XDG_CONFIG_HOME");
+  if (config_home == 0 || RELPATH (config_home))
+    config_home = XDG_CONFIG_HOME_DEFAULT;
+
+  full_path = xmalloc (strlen (config_home) + strlen (XDG_PROJECT_DEFAULT) + strlen (fn) + 3);
+  sprintf (full_path, "%s/%s/%s", config_home, XDG_PROJECT_DEFAULT, fn);
+
+  r = maybe_execute_file (full_path, 1);
+
+  free (full_path);
+  return r;  
+}
+#endif
+
+/* Execute /etc/profile and one of the personal login shell initialization
+   files.
+   We use the XDG spec to find a file to source if we can't read ~/.bash_profile
+   or ~/.bash_login. */
 static void
 execute_profile_file (void)
 {
@@ -1124,14 +1149,24 @@ execute_profile_file (void)
 
   if (act_like_sh)	/* sh */
     maybe_execute_file ("~/.profile", 1);
-  else if ((maybe_execute_file ("~/.bash_profile", 1) == 0) &&
+  else if ((maybe_execute_file (DEFAULT_PROFILE, 1) == 0) &&
 	   (maybe_execute_file ("~/.bash_login", 1) == 0))	/* bash */
-    maybe_execute_file ("~/.profile", 1);
+    {
+#if XDG_STARTUP_FILE_SUPPORT
+      if (execute_xdg_startup_file (XDG_BASH_PROFILE) == 0)
+#endif
+	maybe_execute_file ("~/.profile", 1);
+    }
 }
 
+/* Optionally execute a system-wide interactive shell startup file and then
+   one of the personal interactive shell startup files.
+   We use the XDG spec to find a file to source if the --rcfile option is not
+   supplied and we can't read ~/.bashrc. */
 static void
 execute_bashrc_file (void)
 {
+  int r;
 #ifdef SYS_BASHRC
 #  if defined (__OPENNT)
   maybe_execute_file (_prefixInstallPath(SYS_BASHRC, NULL, 0), 1);
@@ -1140,10 +1175,16 @@ execute_bashrc_file (void)
 #  endif
 #endif
 
-  if (bashrc_file)
+  if (bashrc_file)		/* argument to --rcfile has precedence */
     maybe_execute_file (bashrc_file, 1);
   else
-    maybe_execute_file (DEFAULT_BASHRC, 1);
+    {
+      r = maybe_execute_file (DEFAULT_BASHRC, 1);
+#if XDG_STARTUP_FILE_SUPPORT
+      if (r == 0)
+	execute_xdg_startup_file (XDG_BASHRC);
+#endif
+    }
 }
 
 static void
@@ -1253,17 +1294,30 @@ run_startup_files (void)
 #endif
 }
 
+/* Execute the personal logout file for a login shell and optionally a system-
+   wide logout file.
+   We use the XDG spec to find a file to source if we can't read ~/.bash_logout. */
+void
+execute_bash_logout (void)
+{
+  int r;
+
+  r = maybe_execute_file ("~/.bash_logout", 1);
+#if XDG_STARTUP_FILE_SUPPORT
+  if (r == 0)
+    execute_xdg_startup_file (XDG_BASH_LOGOUT);
+#endif
+#ifdef SYS_BASH_LOGOUT
+  maybe_execute_file (SYS_BASH_LOGOUT, 1);
+#endif
+}
+
 void
 bash_logout (void)
 {
   /* Run our `~/.bash_logout' file if it exists, and this is a login shell. */
   if (login_shell && sourced_logout++ == 0 && subshell_environment == 0 && running_setuid == 0)
-    {
-      maybe_execute_file ("~/.bash_logout", 1);
-#ifdef SYS_BASH_LOGOUT
-      maybe_execute_file (SYS_BASH_LOGOUT, 1);
-#endif
-    }
+    execute_bash_logout ();
 }
 
 #if defined (RESTRICTED_SHELL)

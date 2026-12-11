@@ -136,3 +136,6 @@ test_runsub ./read9.sub
 
 # test behavior of read builtin modifying $IFS
 test_runsub ./read10.sub
+
+# test behavior of invalid multibyte characters
+test_runsub ./read11.sub
